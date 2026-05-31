@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+.config/
+sample_data/
+prefect.yaml
+prefect.yaml.bak
+.prefectignore
