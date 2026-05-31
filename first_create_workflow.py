@@ -5,8 +5,8 @@ import datetime
 
 from prefect import flow, task
 
-os.environ["PREFECT_API_URL"] = "http://212.60.4.180:4200/api"
-os.environ["PREFECT_API_NO_ETHEREAL_SERVER"] = "true"
+# os.environ["PREFECT_API_URL"] = "http://212.60.4.180:4200/api"
+# os.environ["PREFECT_API_NO_ETHEREAL_SERVER"] = "true"
 
 def generate_flow_run_name():
     date = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=4)))

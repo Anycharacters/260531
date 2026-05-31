@@ -1,0 +1,12 @@
+name: docs
+
+services:
+  nginx-static:
+    image: nginx:latest
+    container_name: prefect-static-nginx-server
+    ports:
+      - "${NGINX_STATIC_PORT}:80"
+    volumes:
+      - "./:/usr/share/nginx/html:ro"
+      - "./nginx-static.conf:/etc/nginx/nginx.conf:ro"
+    restart: always
