@@ -19,15 +19,6 @@ def generate_flow_run_name():
 def say_hello(name):
     print(f"hello {name}")
 
-from prefect.filesystems import LocalFileSystem
-local_file_system_block = LocalFileSystem.load("lfs")
-
-@task(persist_result=True, result_storage=local_file_system_block)
-def save_hello(name):
-    return f"hello {name}"
-
-
-
 from prefect_aws.s3 import S3Bucket
 s3_bucket_block = S3Bucket.load("s3-bucket")
 
