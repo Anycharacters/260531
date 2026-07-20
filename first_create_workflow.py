@@ -1,3 +1,5 @@
+%%writefile first_create_workflow.py
+
 import time, os
 from prefect import flow
 import datetime
@@ -23,6 +25,16 @@ local_file_system_block = LocalFileSystem.load("lfs")
 @task(persist_result=True, result_storage=local_file_system_block)
 def save_hello(name):
     return f"hello {name}"
+
+
+
+from prefect_aws.s3 import S3Bucket
+s3_bucket_block = S3Bucket.load("s3-bucket")
+
+@task(persist_result=True, result_storage=s3_bucket_block)
+def save_s3(name):
+    return f"hello {name}"
+
 
 @flow(log_prints=True, name="da_flow_name", description="da_flow_description", flow_run_name=generate_flow_run_name)
 def da_flow_function(to: str, message: str = "Stop goofing off!"):
