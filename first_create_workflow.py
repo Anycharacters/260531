@@ -30,6 +30,6 @@ def save_s3(name):
 @flow(log_prints=True, name="da_flow_name", description="da_flow_description", flow_run_name=generate_flow_run_name)
 def da_flow_function(to: str, message: str = "Stop goofing off!"):
     say_hello(to)
-    save_hello(to)
+    save_s3(to)
     print(f"Sending email to {to} with message: {message}")
     return f"Sending email to {to} with message: {message}"
