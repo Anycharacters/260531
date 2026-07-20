@@ -1,5 +1,3 @@
-%%writefile first_create_workflow.py
-
 import time, os
 from prefect import flow
 import datetime
